@@ -1,6 +1,5 @@
 import random
 
-
 VAL=["sten", "sax", "påse"]
 def vinnare(dator, spelare): #Returnerar den som vinner matchen#
     if spelare==dator:
@@ -55,13 +54,15 @@ def main():
         print(f"Slutresultat: Datorn: {poäng_dator} - {namn}: {poäng_spelare}\nDatorn vann")      #Här räknar programmet ut den som vann för att skriva dess namn först i resultatet
     elif poäng_spelare>poäng_dator:
         print(f"Slutresultat:{namn}: {poäng_spelare} - Datorn: {poäng_dator}\n{namn} vann")
+    elif poäng_spelare==poäng_dator:
+        print(f"Slutresultat:{namn}: {poäng_spelare} - Datorn: {poäng_dator}\nDet blev oavgjort")
 
-    igen=input("Vill du spela igen? ja eller nej")         #Här frågas spelaren om den vill spela igen
-    if igen=="ja":
+    igen=input("Vill du spela igen? j/n")         #Här frågas spelaren om den vill spela igen
+    if igen=="j":
         main()
     else:
         print(f"Hejdå {namn} tack för att du spela")
-if __name__=="__main__":
+if __name__=="__main__":  #Används för at bestämma vad som ska köras endast när filen öppnas direkt.
     main()
 
 
